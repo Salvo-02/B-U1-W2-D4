@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Biglietteria</h1>
+    <div class="container">
+        <div>
+
+    <form asp-action="Aggiungi" method="post" class="d-flex gap-2 " >
+        <div>
+            <label class="fw-bold">Nome:</label>
+            <input class="rounded-2" type="text" name="Nome" required />
+        </div>
+       
+        <div>
+                    <label class="fw-bold">Cognome:</label>
+                    <input class="rounded-2" type="text" name="Cognome" required />
+        </div>
+                <div>
+                    <label class="fw-bold">Età:</label>
+                    <input class="rounded-2" type="text" name="Eta" required />
+                </div>
+        <div>
+                    <label class="fw-bold">Sala:</label>
+                    <select class="rounded-2 border-2" name="Sala" required>
+                <option>SALA NORD</option>
+                <option>SALA EST</option>
+                <option>SALA SUD</option>
+            </select>
+        </div>
+                <button type="submit"  class="btn btn-danger">Aggiungi Biglietto</button>
+       
+    </form>
+        </div>
+
+    @if (ViewBag.Errore != null)
+    {
+        <p style="color:red">@ViewBag.Errore</p>
+    }
+
+    <hr />
+
+    <h3>Statistiche </h3>
+    <div class="Image">
+    <table border="1" cellpadding="5" class="border-rounded">
+        <tr>
+            <th>Sala</th>
+            <th>Totale Venduti</th>
+            <th>Ridotti</th>
+            <th>Interi</th>
+
+        </tr>
+        <tr>
+            <td>SALA NORD</td>
+            <td>@DatiCinema.GetTotaleSala("SALA NORD")</td>
+            <td>@DatiCinema.GetRidottiSala("SALA NORD")</td>
+            <td>@DatiCinema.GetInteriSala("SALA NORD")</td>
+        </tr>
+        <tr>
+            <td>SALA EST</td>
+            <td>@DatiCinema.GetTotaleSala("SALA EST")</td>
+            <td>@DatiCinema.GetRidottiSala("SALA EST")</td>
+            <td>@DatiCinema.GetInteriSala("SALA EST")</td>
+        </tr>
+        <tr>
+            <td>SALA SUD</td>
+            <td>@DatiCinema.GetTotaleSala("SALA SUD")</td>
+            <td>@DatiCinema.GetRidottiSala("SALA SUD")</td>
+            <td>@DatiCinema.GetInteriSala("SALA SUD")</td>
+        </tr>
+    </table>
+
+    </div>
+        </div>
+</div>
